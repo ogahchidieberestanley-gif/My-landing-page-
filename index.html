@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Product Name | High Conversion Offer</title>
+    <meta name="description" content="A brief, compelling description of your product or service.">
+    
+    <style>
+        /* =========================================
+           CSS VARIABLES & RESET
+           ========================================= */
+        :root {
+            --primary: #2563eb; /* Trust-building blue */
+            --primary-hover: #1d4ed8;
+            --accent: #f59e0b;  /* Conversion-focused orange/amber */
+            --accent-hover: #d97706;
+            --text-main: #111827;
+            --text-muted: #4b5563;
+            --bg-main: #ffffff;
+            --bg-light: #f9fafb;
+            --border-color: #e5e7eb;
+            --radius: 8px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* =========================================
+           TYPOGRAPHY & UTILITIES
+           ========================================= */
+        h1, h2, h3 { line-height: 1.2; font-weight: 700; }
+        h1 { font-size: 2.25rem; margin-bottom: 1rem; letter-spacing: -0.025em; }
+        h2 { font-size: 1.875rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        p { font-size: 1rem; margin-bottom: 1rem; color: var(--text-muted); }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .text-center { text-align: center; }
+        .section-padding { padding: 4rem 0; }
+        .bg-light { background-color: var(--bg-light); }
+
+        /* =========================================
+           BUTTONS
+           ========================================= */
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            border: none;
+        }
+        
+        .btn:active { transform: scale(0.98); }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover { background-color: var(--primary-hover); }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(245, 158, 11, 0.39);
+        }
+        .btn-accent:hover { background-color: var(--accent-hover); }
+
+        /* =========================================
+           LAYOUT SECTIONS
+           ========================================= */
+        
+        /* Hero Section */
+        .hero { padding: 5rem 0 4rem; }
+        .hero p { font-size: 1.25rem; max-width: 600px; margin: 0 auto 2rem; }
+
+        /* Grid Layouts (Benefits & Testimonials) */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Checkout Box */
+        .checkout-box {
+            max-width: 500px;
+            margin: 0 auto;
+            border: 2px solid var(--primary);
+        }
+        .price {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 1rem 0;
+        }
+        .payment-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* FAQ (Native HTML Accordion) */
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 0;
+        }
+        .faq-item details { cursor: pointer; }
+        .faq-item summary {
+            font-size: 1.125rem;
+            font-weight: 600;
+            outline: none;
+            list-style: none; /* Hide default arrow */
+            display: flex;
+            justify-content: space-between;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after {
+            content: "+";
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        .faq-item details[open] summary::after { content: "−"; }
+        .faq-item p { margin-top: 1rem; margin-bottom: 0; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           MEDIA QUERIES (Desktop Enhancements)
+           ========================================= */
+        @media (min-width: 768px) {
+            h1 { font-size: 3rem; }
+            .hero p { font-size: 1.5rem; }
+            .grid { grid-template-columns: repeat(3, 1fr); }
+            .grid-2 { grid-template-columns: repeat(2, 1fr); }
+            .btn { width: auto; min-width: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sales-page">
+        
+        <header class="hero text-center container">
+            <h1>Solve Your Biggest Problem Today</h1>
+            <p>A clear, single-sentence explanation of the specific value your product delivers to the customer.</p>
+            <a href="#checkout" class="btn btn-accent">Start Here</a>
+        </header>
+
+        <section class="section-padding bg-light">
+            <div class="container text-center">
+                <h2>What You Are Getting</h2>
+                <p style="max-width: 700px; margin: 0 auto;">Explain the core offer here. Cut the fluff. Tell them exactly what is inside the product, service, or digital download and how it bridges the gap from where they are to where they want to be.</p>
+            </div>
+        </section>
+
+        <section class="section-padding container">
+            <h2 class="text-center">Why This Works</h2>
+            <div class="grid">
+                <div class="card text-center">
+                    <h3>Benefit 1</h3>
+                    <p>Focus on outcomes, not features. How does this save time, make money, or reduce stress?</p>
+                </div>
+                <div class="card text-center">
+                    <h3>Benefit 2</h3>
+                    <p>Focus on outcomes, not features. How does this save time, make money, or reduce stress?</p>
+                </div>
+                <div class="card text-center">
+                    <h3>Benefit 3</h3>
+                    <p>Focus on outcomes, not features. How does this save time, make money, or reduce stress?</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding bg-light">
+            <div class="container">
+                <h2 class="text-center">What Others Are Saying</h2>
+                <div class="grid grid-2">
+                    <div class="card">
+                        <p><em>"This product completely changed how I approach my daily workflow. I saved 10 hours in the first week alone. Highly recommended!"</em></p>
+                        <h4 style="margin-top: 1rem;">— Jane Doe</h4>
+                    </div>
+                    <div class="card">
+                        <p><em>"I was skeptical at first, but the results speak for themselves. The return on investment was immediate."</em></p>
+                        <h4 style="margin-top: 1rem;">— John Smith</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="checkout" class="section-padding container">
+            <div class="card checkout-box text-center">
+                <h2>Get Instant Access</h2>
+                <p>Join hundreds of satisfied customers today.</p>
+                
+                <div class="price">$49.00</div>
+                <p style="font-size: 0.875rem;">One-time payment. Secure checkout.</p>
+                
+                <div class="payment-buttons">
+                    <a href="https://your-paypal-link.com" class="btn btn-primary">Pay with PayPal</a>
+                    <a href="https://your-flutterwave-link.com" class="btn btn-accent">Pay with Flutterwave</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding container" style="max-width: 800px;">
+            <h2 class="text-center">Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <details>
+                    <summary>When do I get access?</summary>
+                    <p>You will receive instant access immediately after your payment is processed. We'll also send a confirmation email.</p>
+                </details>
+            </div>
+            
+            <div class="faq-item">
+                <details>
+                    <summary>Is my payment secure?</summary>
+                    <p>Yes. We use industry-standard encryption. Your payment is processed securely via PayPal or Flutterwave, and we never store your credit card data.</p>
+                </details>
+            </div>
+
+            <div class="faq-item">
+                <details>
+                    <summary>Do you offer refunds?</summary>
+                    <p>Yes, we offer a 30-day money-back guarantee. If you aren't satisfied, just email us for a full refund.</p>
+                </details>
+            </div>
+        </section>
+
+        <footer class="container">
+            <p>&copy; <span id="year"></span> Your Business Name. All rights reserved.</p>
+            <p>
+                <a href="#" style="color: var(--text-muted);">Terms of Service</a> | 
+                <a href="#" style="color: var(--text-muted);">Privacy Policy</a> | 
+                <a href="mailto:support@yourdomain.com" style="color: var(--text-muted);">Contact Support</a>
+            </p>
+        </footer>
+    </div>
+
+    <div id="thank-you-page" style="display: none; height: 100vh; align-items: center; justify-content: center; text-align: center; padding: 2rem;">
+        <div class="card" style="max-width: 600px; width: 100%;">
+            <svg style="width: 80px; height: 80px; color: #10b981; margin: 0 auto 1.5rem;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <h1 style="color: var(--text-main);">Payment Successful!</h1>
+            <p style="font-size: 1.25rem;">Thank you for your purchase. We have sent the receipt and access instructions to your email address.</p>
+            <a href="/" class="btn btn-primary" style="margin-top: 1rem; width: auto;">Return to Home</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Auto-update footer year
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // Handle Thank You Redirect based on URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            // If the URL contains ?payment=success (adjust this based on your payment gateway's return URL setting)
+            if (urlParams.get('payment') === 'success') {
+                document.getElementById('sales-page').style.display = 'none';
+                document.getElementById('thank-you-page').style.display = 'flex';
+                
+                // Optional: Clean up the URL so if they refresh, it doesn't trigger again, 
+                // but for a simple static page, keeping it is usually fine.
+            }
+        });
+    </script>
+</body>
+</html>
